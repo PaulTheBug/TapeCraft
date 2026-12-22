@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=TapeCraft
+GenericName=Label Studio
+Comment=Design and print labels on the DYMO LetraTag 200B
+Exec=tapecraft
+Icon=tapecraft
+Terminal=false
+Categories=Graphics;
+Keywords=label;dymo;letratag;printer;bluetooth;
+StartupWMClass=tapecraft
