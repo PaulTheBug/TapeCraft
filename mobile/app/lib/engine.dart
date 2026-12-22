@@ -147,10 +147,10 @@ class Engine {
   /// Validates an untrusted `.tapecraft.json` file.
   LabelJson parseFile(String source) => _json(_withStrings([source], (p) => _take(_parseFile(p[0])))) as LabelJson;
 
-  /// The label as a `tapecraft://` link that carries all of it.
+  /// The label as a label link that carries all of it.
   String toLink(LabelJson label) => utf8.decode(_withStrings([jsonEncode(label)], (p) => _take(_toLink(p[0]))));
 
-  /// Finds a `tapecraft://` link in untrusted [text] and validates its label.
+  /// Finds a label link in untrusted [text] and validates its label.
   LabelJson fromLink(String text) => _json(_withStrings([text], (p) => _take(_fromLink(p[0])))) as LabelJson;
 
   String serializeFile(LabelJson label) => utf8.decode(_withStrings([jsonEncode(label)], (p) => _take(_serializeFile(p[0]))));

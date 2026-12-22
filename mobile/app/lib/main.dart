@@ -37,7 +37,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-/// `tapecraft://` links from the platform, see MainActivity.kt.
+/// label links from the platform, see MainActivity.kt.
 const _links = MethodChannel('tapecraft/links');
 
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {

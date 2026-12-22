@@ -463,9 +463,8 @@ Future<void> saveLabelFile(BuildContext context, AppState s) async {
 Future<void> shareLabelLink(AppState s) async {
   try {
     final link = Engine.instance.toLink(s.label);
-    // Many messengers do not make tapecraft:// tappable, so say what else works.
     await SharePlus.instance.share(ShareParams(
-      text: 'TapeCraft label “${s.summaryOf(s.label)}”\nTap the link, or copy this message and choose “Paste link” in TapeCraft:\n$link',
+      text: 'TapeCraft label “${s.summaryOf(s.label)}”\nOpen it in TapeCraft:\n$link',
       subject: s.summaryOf(s.label),
     ));
   } catch (e) {

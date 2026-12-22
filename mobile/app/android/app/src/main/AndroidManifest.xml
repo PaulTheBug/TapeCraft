@@ -33,13 +33,22 @@
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
-            <!-- Shared labels: tapecraft://label/<data>, handled in MainActivity.
+            <!-- Shared labels: https://paulthebug.github.io/tape#<data>, handled in MainActivity.
+                 autoVerify opens the app directly; it needs the signing key of this app in
+                 https://paulthebug.github.io/.well-known/assetlinks.json.
                  singleTask above keeps one running app, so nothing being edited is lost. -->
+            <!-- The same from the web page, for apps that open links in their own browser. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
                 <category android:name="android.intent.category.BROWSABLE"/>
                 <data android:scheme="tapecraft" android:host="label"/>
+            </intent-filter>
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="https" android:host="paulthebug.github.io" android:path="/tape"/>
             </intent-filter>
             <!-- Otherwise Flutter treats the link as the name of a screen. -->
             <meta-data android:name="flutter_deeplinking_enabled" android:value="false"/>

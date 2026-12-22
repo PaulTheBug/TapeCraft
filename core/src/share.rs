@@ -1,7 +1,9 @@
-//! Labels as links: `tapecraft://label/<data>`.
+//! Labels as links: `https://paulthebug.github.io/tape#<data>`.
 //!
-//! The whole label travels in the link (its file format, deflated, base64url),
-//! so no server is involved. Anyone can craft such a link, so reading one is
+//! The whole label travels in the link (its file format, deflated, base64url).
+//! Android opens the app for this address (see its `assetlinks.json`); browsers
+//! never send the part after `#`, so the web server does not see the label. The
+//! page there hands over to the app through `tapecraft://label/<data>`. Anyone can craft such a link, so reading one is
 //! bounded in size and goes through the same validation as a file.
 
 use crate::label::{self, Label};
@@ -9,7 +11,8 @@ use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine};
 use flate2::{read::DeflateDecoder, write::DeflateEncoder, Compression};
 use std::io::{Read, Write};
 
-const PREFIX: &str = "tapecraft://label/";
+const PREFIX: &str = "https://paulthebug.github.io/tape#";
+const APP_PREFIX: &str = "tapecraft://label/";
 /// Longer links get cut off or refused by messengers.
 const MAX_LINK: usize = 16_000;
 
@@ -27,7 +30,12 @@ pub fn to_link(label: &Label) -> Result<String, String> {
 
 /// Reads the first label link in `text`, which may be a whole pasted message.
 pub fn from_text(text: &str) -> Result<Label, String> {
-    let start = text.find(PREFIX).ok_or("There is no TapeCraft link in this text.")? + PREFIX.len();
+    let start = [PREFIX, APP_PREFIX]
+        .iter()
+        .filter_map(|prefix| Some((text.find(prefix)?, prefix.len())))
+        .min()
+        .map(|(at, len)| at + len)
+        .ok_or("There is no TapeCraft link in this text.")?;
     let data = &text[start..];
     let end = data.find(|c: char| !(c.is_ascii_alphanumeric() || c == '-' || c == '_')).unwrap_or(data.len());
     let damaged = |_| "This TapeCraft link is incomplete or damaged. Ask for it again.".to_string();
@@ -63,6 +71,7 @@ mod tests {
             assert_eq!(from_text(&link).unwrap(), label);
             assert_eq!(from_text(&format!("Hi! “Tea”:\n{link}\nBye")).unwrap(), label);
             assert_eq!(from_text(&format!("({link}).")).unwrap(), label);
+            assert_eq!(from_text(&link.replace(PREFIX, APP_PREFIX)).unwrap(), label);
         }
     }
 

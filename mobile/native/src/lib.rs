@@ -193,7 +193,7 @@ pub unsafe extern "C" fn tc_serialize_file(label_json: *const c_char) -> TcBuffe
     call(|| Ok(label::serialize(&parse_label(unsafe { arg(label_json) }?)?)?.into_bytes()))
 }
 
-/// The label as a `tapecraft://` link.
+/// The label as a label link.
 ///
 /// # Safety
 /// `label_json` must be NUL-terminated and valid for the call.
@@ -202,7 +202,7 @@ pub unsafe extern "C" fn tc_to_link(label_json: *const c_char) -> TcBuffer {
     call(|| Ok(share::to_link(&parse_label(unsafe { arg(label_json) }?)?)?.into_bytes()))
 }
 
-/// Finds and validates a `tapecraft://` link in untrusted text and returns its label JSON.
+/// Finds and validates a label link in untrusted text and returns its label JSON.
 ///
 /// # Safety
 /// `text` must be NUL-terminated and valid for the call.

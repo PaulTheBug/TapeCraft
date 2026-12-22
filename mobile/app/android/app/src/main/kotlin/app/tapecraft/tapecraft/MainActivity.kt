@@ -6,7 +6,7 @@ import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
-/** Hands `tapecraft://` links to Dart: the first one on request, later ones as they arrive. */
+/** Hands label links to Dart: the first one on request, later ones as they arrive. */
 class MainActivity : FlutterActivity() {
     private var channel: MethodChannel? = null
     private var firstLink: String? = null

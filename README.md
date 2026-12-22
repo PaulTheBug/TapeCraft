@@ -12,7 +12,7 @@ Native desktop label studio for the **DYMO LetraTag 200B** (Bluetooth LE), writt
 - **Simple first:** text, size and templates up front; typography, frames, layout and tape colour under *Advanced options*.
 - **Tape colours** white, clear, yellow, red, green, blue and silver in the preview.
 - **Files:** opens and saves `.tapecraft.json` (format `tapecraft-label` v1, compatible with earlier TapeCraft versions).
-- **Links:** a label can be sent as a `tapecraft://` link that contains all of it; no server involved. On Android the link opens the app, on the desktop links are copied and pasted.
+- **Links:** a label can be sent as a link that contains all of it; the label is not uploaded anywhere. On Android the link opens the app, on the desktop links are copied and pasted.
 - Remembers the last printer, history and settings (`~/.config/tapecraft/state.json` on Linux).
 
 ## Build
@@ -33,7 +33,7 @@ cargo test
 | `render.rs` | Label → 1-bit bitmap (text shaping, font fallback, frames, icons) and preview |
 | `barcode.rs` | Code 128-B encoder, QR codes (version 1, the largest that fits the head) |
 | `batch.rs` | Copies, numbered series and CSV lists |
-| `share.rs` | Labels as `tapecraft://` links |
+| `share.rs` | Labels as label links |
 | `label.rs` | Label document, templates, file format with validation |
 | `library.rs` | Bundled icon packs (gzip, loaded lazily) |
 | `field.rs` | Icons inside the text fields (on-the-fly glyphs) and cursor tracking |
